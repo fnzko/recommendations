@@ -2,9 +2,9 @@ name = "dial9"
 depends-on = ["dial9", "dial9-viewer", "dial9-tokio-telemetry"]
 
 [[plugins]]
-predicates = ["depends-on(dial9>=0.5.2)"]
+predicates = ["depends-on(dial9>=0.5.2)", "not(depends-on(dial9-viewer))"]
 source.cargo = "dial9"
 
 [[plugins]]
-predicates = ["not(depends-on(dial9>=0.5.2))"]
+predicates = ["any(not(depends-on(dial9>=0.5.2)), depends-on(dial9-viewer))"]
 source.cargo = "dial9-viewer"
